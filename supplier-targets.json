@@ -1,0 +1,8 @@
+[
+  {"supplier": "SUP-0001", "targetPct": 93},
+  {"supplier": "SUP-0002", "targetPct": 95},
+  {"supplier": "SUP-0003", "targetPct": 92},
+  {"supplier": "SUP-0004", "targetPct": 90},
+  {"supplier": "SUP-0005", "targetPct": 95},
+  {"supplier": "SUP-0006", "targetPct": 96}
+]

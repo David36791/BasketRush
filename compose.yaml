@@ -1,0 +1,73 @@
+services:
+  sco:
+    build:
+      context: .
+    image: basketrush-sco:local
+    restart: unless-stopped
+    hostname: sco
+    environment:
+      ISC_DATA_DIRECTORY: /external/dur
+      BASKETRUSH_WEATHER_ENABLED: ${BASKETRUSH_WEATHER_ENABLED:-1}
+    ports:
+      - "127.0.0.1:${BASKETRUSH_HTTP_PORT:-52773}:52773"
+      - "127.0.0.1:${BASKETRUSH_DB_PORT:-11972}:1972"
+    volumes:
+      - ${BASKETRUSH_DATA_DIR:-iris-data}:/external
+      - workbench-credentials:/workbench-credentials
+    healthcheck:
+      test: ["CMD-SHELL", "test -f /tmp/basketrush-ready && iris qlist | grep -q 'running'"]
+      interval: 5s
+      timeout: 5s
+      retries: 72
+
+  workbench:
+    build:
+      context: .
+      dockerfile: docker/Workbench.Dockerfile
+      additional_contexts:
+        workbench_source: https://github.com/intersystems-community/sco-workbench.git#552b3cc1b62d53aa243974c37907c635479b2d9f
+    image: basketrush-workbench:local
+    restart: unless-stopped
+    depends_on:
+      sco:
+        condition: service_healthy
+    entrypoint: ["/bin/sh", "-ec"]
+    command: ['export SCO_PASSWORD="$$(cat /workbench-credentials/password)"; exec node dist/index.js']
+    environment:
+      SCO_HOST: sco
+      SCO_WEB_PORT: "52773"
+      SCO_SUPERSERVER_PORT: "1972"
+      SCO_NAMESPACE: SC
+      SCO_USER: BasketRushWorkbench
+      BIND_HOST: 0.0.0.0
+      PORT: "3000"
+      SQLITE_PATH: /data/workbench.sqlite
+    ports:
+      - "127.0.0.1:${WORKBENCH_PORT:-3000}:3000"
+    volumes:
+      - workbench-data:/data
+      - workbench-credentials:/workbench-credentials:ro
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://localhost:3000/healthz').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  workbench-dashboard:
+    image: basketrush-sco:local
+    pull_policy: never
+    depends_on:
+      workbench:
+        condition: service_healthy
+    entrypoint: ["python3", "/opt/basketrush/scripts/setup_workbench_dashboard.py", "--url", "http://workbench:3000"]
+    restart: "no"
+
+volumes:
+  iris-data:
+  workbench-data:
+    name: ${BASKETRUSH_WORKBENCH_VOLUME:-${COMPOSE_PROJECT_NAME:-basketrush}_workbench-data}
+  workbench-credentials:

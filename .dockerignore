@@ -1,0 +1,11 @@
+.git
+.local
+__pycache__
+*.pyc
+.DS_Store
+tests
+IMPLEMENTATION_PLAN.md
+DEPLOYMENT.md
+README.md
+
+*.zh.md

@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="color-scheme" content="light dark" />
+    <title>BasketRush | Warehouse briefing</title>
+    <link rel="stylesheet" href="dashboard.css" />
+    <script src="dashboard.js" defer></script>
+  </head>
+  <body>
+    <aside>
+      <a href="#overview" class="brand"
+        ><i data-icon="shopping-basket"></i>BasketRush</a
+      >
+      <nav aria-label="Warehouse">
+        <a href="#overview"><i data-icon="layout-grid"></i>Overview</a>
+        <a href="#orders"><i data-icon="package"></i>Orders</a>
+        <a href="#inventory"><i data-icon="boxes"></i>Inventory</a>
+        <a href="#suppliers"><i data-icon="truck"></i>Suppliers</a>
+        <a href="#weather"><i data-icon="cloud-sun"></i>Weather</a>
+      </nav>
+      <div class="site">
+        <i data-icon="warehouse"></i>
+        <div>CrunchCo<small>Harrisburg, PA</small></div>
+      </div>
+    </aside>
+    <main>
+      <header>
+        <h1 tabindex="-1" id="title">Warehouse briefing</h1>
+        <div class="tools">
+          <span class="date"
+            ><i data-icon="calendar-days"></i
+            ><span id="snapshot">Dec 11, 2026</span></span
+          >
+          <button
+            id="theme"
+            aria-label="Change appearance"
+            title="Change appearance"
+          >
+            <i data-icon="moon"></i>
+          </button>
+        </div>
+      </header>
+      <p id="feedback" role="status">Loading warehouse data&hellip;</p>
+      <section data-page="overview">
+        <div id="metrics" class="metrics"></div>
+        <div class="split">
+          <section class="panel outlook">
+            <div class="head">
+              <h2>Delivery outlook</h2>
+              <div class="segments" id="range">
+                <button aria-pressed="true">7 days</button
+                ><button aria-pressed="false">14 days</button>
+              </div>
+            </div>
+            <div class="legend">
+              <span>Ready to pack</span><span>In transit</span
+              ><span>Shortage</span>
+            </div>
+            <div id="chart"></div>
+            <div id="chart-info" aria-live="polite"></div>
+          </section>
+          <button class="sky" id="forecast">
+            <canvas aria-hidden="true" width="960" height="800"></canvas>
+            <span class="head"
+              ><b><i data-icon="droplets"></i>Outdoor humidity</b
+              ><i data-icon="arrow-up-right"></i
+            ></span>
+            <strong id="humidity">&mdash;</strong>
+            <span id="condition">Checking Harrisburg&hellip;</span>
+            <small id="observed"></small>
+          </button>
+        </div>
+        <section class="panel tasks">
+          <div class="head">
+            <h2>Shift priorities</h2>
+            <button id="restore" hidden>Reset checklist</button>
+          </div>
+          <div id="priorities"></div>
+        </section>
+      </section>
+      <section data-page="orders" hidden>
+        <div class="head filters">
+          <input
+            type="search"
+            id="search"
+            placeholder="Customer or order ID"
+            aria-label="Search orders"
+          />
+          <input type="date" id="due" aria-label="Requested date" />
+          <select aria-label="Order status" id="filter">
+            <option value="all">All active orders</option>
+            <option value="action">Needs attention</option>
+            <option value="overdue">Overdue</option>
+            <option value="shortage">Component shortage</option>
+            <option value="ready">Ready to pack</option>
+            <option value="in_transit">In transit</option>
+          </select>
+          <button id="clear">Clear filters</button>
+        </div>
+        <section class="workspace">
+          <div class="panel">
+            <h2>Order queue</h2>
+            <div id="queue"></div>
+            <div class="pagination">
+              <button id="prev" aria-label="Previous page">
+                <i data-icon="chevron-left"></i></button
+              ><span id="page" aria-live="polite"></span
+              ><button id="next" aria-label="Next page">
+                <i data-icon="chevron-right"></i>
+              </button>
+            </div>
+          </div>
+          <div
+            class="panel detail"
+            tabindex="-1"
+            id="detail"
+            aria-live="polite"
+          >
+            <h2>Order details</h2>
+          </div>
+        </section>
+      </section>
+      <section data-page="inventory" hidden>
+        <section class="panel">
+          <h2>Next eligible lot</h2>
+          <p>
+            Pick the earliest positive stock expiring more than 21 days after
+            the packing date.
+          </p>
+          <form class="filters" id="pick">
+            <input
+              required
+              id="item"
+              placeholder="Item ID"
+              aria-label="Item ID"
+              value="PART001"
+              list="products"
+            /><datalist id="products"></datalist>
+            <input
+              required
+              type="date"
+              id="packing"
+              aria-label="Packing date"
+            /><button class="primary">Find lot</button>
+          </form>
+          <div id="lot-result" role="status"></div>
+        </section>
+        <section class="panel">
+          <div class="head">
+            <h2>Expiring inventory</h2>
+            <input
+              type="search"
+              placeholder="Filter by item or lot"
+              id="lot-search"
+              aria-label="Filter by item or lot"
+            />
+          </div>
+          <p id="expiry-status"></p>
+          <div id="expiry-lots"></div>
+        </section>
+      </section>
+      <section data-page="suppliers" hidden>
+        <section class="panel">
+          <h2>Supplier delivery</h2>
+          <p>
+            Choose a supplier for late deliveries, or review shipments still
+            past due. Targets are simulated.
+          </p>
+          <div id="suppliers"></div>
+        </section>
+        <section
+          class="panel"
+          tabindex="-1"
+          id="supplier-detail"
+          hidden
+          aria-live="polite"
+        ></section>
+      </section>
+      <section data-page="weather" hidden>
+        <div class="panel">
+          <h2>Harrisburg outdoor humidity</h2>
+          <p>
+            Open-Meteo &middot; Live weather, independent of the order snapshot
+          </p>
+          <div id="weather-reading"></div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

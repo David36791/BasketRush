@@ -2,6 +2,13 @@
 
 **TL;DR** BasketRush is a warehouse briefing for CrunchCo. It prioritizes late or short orders, recommends eligible lots in expiry order, traces shortages to inbound purchases, compares supplier delivery performance, and raises outdoor humidity alerts. It runs on InterSystems Supply Chain Orchestrator Community Edition with the official Holiday Rush data.
 
+## Demo and community articles
+
+Watch Sam review overdue orders, trace shortages to supplier purchase orders, select eligible lots, and check humidity before deciding what to handle first. The English demonstration runs for 4 minutes 33 seconds. [Watch the demo](https://youtu.be/QxOmtEST4n8)
+
+- [From Warehouse Shortages to Supplier Calls with SCO and Embedded Python](https://community.intersystems.com/post/warehouse-shortages-supplier-calls-sco-and-embedded-python)
+- [Building an Expiration-Aware Lot Selection API on InterSystems IRIS and SCO](https://community.intersystems.com/post/building-expiration-aware-lot-selection-api-intersystems-iris-and-sco)
+
 ## One-command deployment
 
 Use Docker Desktop 4.40 or newer, Docker Engine with Docker Compose 2.17 or newer, and BuildKit. No local Node.js, Java, Python, or IRIS installation is required. Clone this repository and start the services:
@@ -102,6 +109,6 @@ See the acceptance checks above to verify the warehouse workflow.
 | Implement an InterSystems Community Idea | | |
 | Find a Bug in Supply Chain Orchestrator | | |
 | Complete the Survey | | |
-| First Article on Developer Community | | |
-| Second Article on Developer Community | | |
-| Video | | |
+| First Article on Developer Community | [Warehouse shortages to supplier calls with SCO and Embedded Python](https://community.intersystems.com/post/warehouse-shortages-supplier-calls-sco-and-embedded-python) | + |
+| Second Article on Developer Community | [Expiration-aware lot selection API on IRIS and SCO](https://community.intersystems.com/post/building-expiration-aware-lot-selection-api-intersystems-iris-and-sco) | + |
+| Video | [Sam’s Monday Morning — 4:33 demonstration](https://youtu.be/QxOmtEST4n8) | + |
